@@ -34,3 +34,18 @@ a:focus-visible,button:focus-visible,[tabindex="-1"]:focus-visible{outline:3px s
 @media(max-width:650px){.hero-copy::before{left:-24px;bottom:-28px}}
 @media(max-width:420px){.hero-copy::before{left:-20px}}
 .typography-system{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:stretch}.headline-font{min-width:0}.headline-font>.font-card{height:100%}.body-card{min-width:0}.body-card h3{margin-top:12px}.headline-font .font-card h3{margin-top:12px}@media(max-width:650px){.typography-system{grid-template-columns:1fr;gap:20px}}
+
+/* Cartelles: logotip bicolor, regles i etiqueta de data */
+.variants{grid-template-columns:repeat(4,1fr)}.variant.cream{background:var(--cream)}
+@media(max-width:1000px){.variants{grid-template-columns:repeat(2,1fr)}}@media(max-width:650px){.variants{grid-template-columns:1fr}}
+.cards-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:start}
+.card-rules{list-style:none;margin:0;padding:0}.card-rules li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1px solid #172B4633}.card-rules li:first-child{padding-top:0}
+.card-rules h3{font-size:1.25rem;margin:0 0 6px}.card-rules p{font-size:1rem;margin:0}
+.card-num{font-family:Fredoka,Arial,sans-serif;font-weight:600;font-size:1.5rem;line-height:1.2;color:var(--ink);background:#F2C44E;border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center}
+.tag-panel{border:1px solid #172B4633;padding:28px}.tag-stage{background:var(--cream);min-height:150px;display:flex;align-items:center;justify-content:center;margin:12px 0 20px;padding:20px}
+.release-tag{display:inline-block;padding:.3em .55em .32em;background:#F2C44E;color:var(--ink);font-family:Fredoka,Arial,sans-serif;font-weight:600;font-size:clamp(1.5rem,1.2rem + 1.2vw,2rem);line-height:1.15;border-radius:.375em;transform:rotate(-2deg)}
+.tag-spec{margin:0;padding-left:20px;font-size:1rem}.tag-spec li{margin-bottom:6px}
+.card-examples{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:45px}.card-example{margin:0}.card-example img{display:block;width:100%;height:auto;border:1px solid #172B4633}.card-example figcaption{font-size:1rem;margin-top:10px}
+@media(max-width:900px){.cards-grid,.card-examples{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.release-tag{transform:none}}
+@media(forced-colors:active){.release-tag{border:2px solid CanvasText}}

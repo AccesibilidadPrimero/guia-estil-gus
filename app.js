@@ -89,7 +89,21 @@ const content={
     "whiteVersion": "Blanc",
     "colorVersion": "Crema",
     "headingRole": "Titulars",
-    "bodyRole": "Text"
+    "bodyRole": "Text",
+    "bicolor": "Bicolor",
+    "bicolorRule": "Versió bicolor per a fons clars: GUS en Taronja aventura i el descriptor en Blau guia. El descriptor en blau arriba a 6,62:1 sobre crema; en taronja es queda en 2,30:1 i costa de llegir.",
+    "downloadPng": "Descarrega el PNG",
+    "cardsNav": "Cartelles",
+    "cardsTitle": "Cartelles i data d’estrena",
+    "cardsIntro": "Criteris per als tancaments de promoció, tràilers i peces animades. Totes les cartelles fan servir els mateixos colors, el mateix logotip i la mateixa etiqueta de data.",
+    "cardRules": [["Un sol taronja", "Taronja aventura #F28C45 per a GUS i les paraules grans. No es fan servir altres taronges."], ["Descriptor en blau sobre fons clars", "Fes servir la versió bicolor del logotip. Sobre fons foscos o taronja, la versió crema."], ["La data, sempre a l’etiqueta", "Fons Groc sol i text Blau nit (8,69:1). Es llegeix sobre qualsevol fons, també sobre els plans de la pel·lícula."], ["Frases grans amb ombra", "Si una frase va en taronja, porta ombra o contorn Blau nit."], ["Només colors de la paleta", "Sense rosa ni variants pròpies."]],
+    "tagTitle": "Etiqueta de data",
+    "tagText": "2027 als cinemes",
+    "tagSpec": ["Fons: Groc sol #F2C44E", "Text: Blau nit #172B46 · 8,69:1", "Fredoka 600, en minúscules", "Radi: 0,375 em · Marge: 0,3 em / 0,55 em", "Gir de 2° cap a l’esquerra"],
+    "exLight": "Fons clar: logotip bicolor i etiqueta de data",
+    "exDark": "Fons fosc: logotip crema i etiqueta de data",
+    "exAltLight": "Cartella d’exemple sobre fons crema: GUS en taronja, el descriptor en blau i l’etiqueta groga «2027 als cinemes».",
+    "exAltDark": "Cartella d’exemple sobre fons blau nit: logotip en crema i l’etiqueta groga «2027 als cinemes»."
   },
   "es": {
     "title": "GUS · Guía de estilo",
@@ -181,7 +195,21 @@ const content={
     "whiteVersion": "Blanco",
     "colorVersion": "Crema",
     "headingRole": "Titulares",
-    "bodyRole": "Texto"
+    "bodyRole": "Texto",
+    "bicolor": "Bicolor",
+    "bicolorRule": "Versión bicolor para fondos claros: GUS en Naranja aventura y el descriptor en Azul guía. El descriptor en azul llega a 6,62:1 sobre crema; en naranja se queda en 2,30:1 y cuesta leerlo.",
+    "downloadPng": "Descarga el PNG",
+    "cardsNav": "Cartelas",
+    "cardsTitle": "Cartelas y fecha de estreno",
+    "cardsIntro": "Criterios para los cierres de promoción, tráileres y piezas animadas. Todas las cartelas usan los mismos colores, el mismo logotipo y la misma etiqueta de fecha.",
+    "cardRules": [["Un solo naranja", "Naranja aventura #F28C45 para GUS y las palabras grandes. No se usan otros naranjas."], ["Descriptor en azul sobre fondos claros", "Usa la versión bicolor del logotipo. Sobre fondos oscuros o naranjas, la versión crema."], ["La fecha, siempre en la etiqueta", "Fondo Amarillo sol y texto Azul noche (8,69:1). Se lee sobre cualquier fondo, también sobre los planos de la película."], ["Frases grandes con sombra", "Si una frase va en naranja, lleva sombra o contorno Azul noche."], ["Solo colores de la paleta", "Sin rosa ni variantes propias."]],
+    "tagTitle": "Etiqueta de fecha",
+    "tagText": "2027 en cines",
+    "tagSpec": ["Fondo: Amarillo sol #F2C44E", "Texto: Azul noche #172B46 · 8,69:1", "Fredoka 600, en minúsculas", "Radio: 0,375 em · Margen: 0,3 em / 0,55 em", "Giro de 2° hacia la izquierda"],
+    "exLight": "Fondo claro: logotipo bicolor y etiqueta de fecha",
+    "exDark": "Fondo oscuro: logotipo crema y etiqueta de fecha",
+    "exAltLight": "Cartela de ejemplo sobre fondo crema: GUS en naranja, el descriptor en azul y la etiqueta amarilla «2027 en cines».",
+    "exAltDark": "Cartela de ejemplo sobre fondo azul noche: logotipo en crema y la etiqueta amarilla «2027 en cines»."
   },
   "en": {
     "title": "GUS · Style guide",
@@ -273,7 +301,21 @@ const content={
     "whiteVersion": "White",
     "colorVersion": "Cream",
     "headingRole": "Headlines",
-    "bodyRole": "Body text"
+    "bodyRole": "Body text",
+    "bicolor": "Two-colour",
+    "bicolorRule": "Two-colour version for light backgrounds: GUS in Adventure orange and the descriptor in Guide blue. The blue descriptor reaches 6.62:1 on cream; in orange it drops to 2.30:1 and is hard to read.",
+    "downloadPng": "Download the PNG",
+    "cardsNav": "End cards",
+    "cardsTitle": "End cards and release date",
+    "cardsIntro": "Guidelines for promo end cards, trailers and animated pieces. Every end card uses the same colours, the same logo and the same date label.",
+    "cardRules": [["One orange only", "Adventure orange #F28C45 for GUS and large words. No other oranges."], ["Blue descriptor on light backgrounds", "Use the two-colour logo. On dark or orange backgrounds, use the cream version."], ["The date always goes in the label", "Sun yellow background with Midnight blue text (8.69:1). It reads on any background, including film plates."], ["Large phrases need a shadow", "If a phrase is set in orange, give it a Midnight blue shadow or outline."], ["Palette colours only", "No pink and no custom variants."]],
+    "tagTitle": "Date label",
+    "tagText": "In cinemas 2027",
+    "tagSpec": ["Background: Sun yellow #F2C44E", "Text: Midnight blue #172B46 · 8.69:1", "Fredoka 600, sentence case", "Radius: 0.375 em · Padding: 0.3 em / 0.55 em", "Rotated 2° anticlockwise"],
+    "exLight": "Light background: two-colour logo and date label",
+    "exDark": "Dark background: cream logo and date label",
+    "exAltLight": "Example end card on a cream background: GUS in orange, the descriptor in blue and the yellow “In cinemas 2027” label.",
+    "exAltDark": "Example end card on a midnight blue background: cream logo and the yellow “In cinemas 2027” label."
   }
 };
 const specimenLabels={ca:{alphabet:'Alfabet',extra:'Accents i signes'},es:{alphabet:'Alfabeto',extra:'Acentos y signos'},en:{alphabet:'Alphabet',extra:'Accents and symbols'}};
@@ -292,11 +334,12 @@ function setLanguage(lang,announce=false){
  document.querySelectorAll('[data-lang]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.lang===lang)));
  document.querySelector('.brand').setAttribute('aria-label',t.home);document.querySelector('nav').setAttribute('aria-label',t.navLabel);document.querySelector('.language').setAttribute('aria-label',t.languageLabel);
  const brand=document.getElementById('brand-logo');brand.src=`assets/${lang}-h-black.png`;brand.alt=t.alt;
- const image=(kind,cls='',decorative=false)=>{const [layout,version]=kind.split('-');const alt=decorative?'':t.alt+' · '+(layout==='stack'?t.vertical:t.horizontal)+' · '+({black:t.black,white:t.white,color:t.cream}[version]);return `<img class="${cls}" src="assets/${lang}-${kind}.png" alt="${escape(alt)}" loading="lazy">`};
- const link=kind=>{const [layout,version]=kind.split('-');const label=t.download.replace(/\s*→$/,'')+' · '+(layout==='stack'?t.vertical:t.horizontal)+' · '+({black:t.black,white:t.white,color:t.cream}[version]);return `<a class="textlink" href="https://drive.google.com/file/d/${assetLinks[lang][kind].id}/view">${escape(label)} →</a>`};
+const vname=v=>({black:t.black,white:t.white,color:t.cream,bicolor:t.bicolor}[v]);
+ const image=(kind,cls='',decorative=false)=>{const [layout,version]=kind.split('-');const alt=decorative?'':t.alt+' · '+(layout==='stack'?t.vertical:t.horizontal)+' · '+vname(version);return `<img class="${cls}" src="assets/${lang}-${kind}.png" alt="${escape(alt)}" loading="lazy">`};
+ const link=kind=>{const [layout,version]=kind.split('-');const lay=layout==='stack'?t.vertical:t.horizontal;const a=assetLinks[lang][kind];if(!a){return `<a class="textlink" href="assets/${lang}-${kind}.png" download>${escape(t.downloadPng+' · '+lay+' · '+vname(version))} →</a>`}const label=t.download.replace(/\s*→$/,'')+' · '+lay+' · '+vname(version);return `<a class="textlink" href="https://drive.google.com/file/d/${a.id}/view">${escape(label)} →</a>`};
  document.getElementById('logo-folder').href='https://drive.google.com/drive/folders/'+folders[lang];
  document.getElementById('logo-layouts').innerHTML=[['stack',t.vertical,t.verticalP],['h',t.horizontal,t.horizontalP]].map(([k,title,p])=>`<article class="logo-panel"><div class="logo-stage">${image(k+'-black')}</div><h3>${title}</h3><p>${p}</p>${link(k+'-black')}</article>`).join('');
- document.getElementById('logo-variants').innerHTML=[['black',t.black,false],['white',t.white,true],['color',t.cream,true]].map(([k,title,dark])=>`<article class="variant ${dark?'dark':''}"><h3>${title}</h3><div class="logo-stage">${image('h-'+k)}</div>${link('h-'+k)}${link('stack-'+k)}</article>`).join('');
+ document.getElementById('logo-variants').innerHTML=[['black',t.black,''],['white',t.white,'dark'],['color',t.cream,'dark'],['bicolor',t.bicolor,'cream']].map(([k,title,tone])=>`<article class="variant ${tone}"><h3>${title}</h3><div class="logo-stage">${image('h-'+k)}</div>${link('h-'+k)}${link('stack-'+k)}</article>`).join('');
  document.getElementById('palette').innerHTML=colors.map((c,i)=>`<article class="swatch"><div class="swatch-color" style="background:${c};color:${[0,2,4].includes(i)?'#FFFFFF':colors[0]}">${t.colorNames[i]}</div><div class="swatch-info"><strong><code>${c}</code></strong><p>RGB ${[1,3,5].map(j=>parseInt(c.slice(j,j+2),16)).join(' / ')}</p><p>CMYK (${t.approx}) ${productionColors[i].cmyk.map((v,j)=>['C','M','Y','K'][j]+v+'%').join(' · ')}</p><p>RAL CLASSIC (${t.approx}) <strong>${productionColors[i].ral}</strong></p><p>${t.colorUses[i]}</p></div></article>`).join('');
  const pairs=[[0,1],[1,0],[2,1],[-1,2],[4,1],[-1,4],[0,3],[0,5]];
  const name=i=>i===-1?t.white:t.colorNames[i];const color=i=>i===-1?'#FFFFFF':colors[i];
@@ -304,6 +347,11 @@ function setLanguage(lang,announce=false){
  document.getElementById('contrast-rows').innerHTML=pairs.map(([a,b])=>`<tr><td>${name(a)}</td><td>${name(b)}</td><td>${contrast(color(a),color(b)).toFixed(2)}:1</td></tr>`).join('');
  document.getElementById('fonts').innerHTML=[['Fredoka','fredoka',t.fredokaDescription,'Fredoka']].map(([font,cls,description,url],i)=>`<article class="font-card"><span class="eyebrow">${t.headingRole}</span><h3>${font}</h3><div class="logo-stage">${image('stack-black','',true)}</div><p class="sample-title ${cls}">${t.sample}</p>${alphabet(cls,lang)}<div class="font-meta"><span>${font} · ${t.headingWeight}</span></div><p class="font-description">${description}</p><div class="font-links"><a class="textlink" href="https://fonts.google.com/specimen/${url}">${t.fontLink.replace(/\s*→$/,'')} · ${font} →</a></div></article>`).join('');
  document.getElementById('body-font').innerHTML=`<span class="eyebrow">${t.bodyRole}</span><h3>Atkinson Hyperlegible Next</h3><p>${t.bodyDescription}</p><p class="sample-body" style="max-width:700px">${t.sampleBody}</p>${alphabet('atkinson',lang)}<div class="font-meta"><span>${t.bodyWeight}</span></div><p>${t.atkinsonNote}</p><a class="textlink" href="https://www.brailleinstitute.org/freefont/">${t.atkinsonLink}</a>`;
+ document.getElementById('bicolor-rule').textContent=t.bicolorRule;
+ document.getElementById('card-rules').innerHTML=t.cardRules.map(([h,p],i)=>`<li><span class="card-num" aria-hidden="true">${i+1}</span><div><h3>${escape(h)}</h3><p>${escape(p)}</p></div></li>`).join('');
+ document.getElementById('tag-demo').textContent=t.tagText;
+ document.getElementById('tag-spec').innerHTML=t.tagSpec.map(x=>`<li>${escape(x)}</li>`).join('');
+ document.getElementById('card-examples').innerHTML=[['clara',t.exLight,t.exAltLight],['fosca',t.exDark,t.exAltDark]].map(([k,cap,alt])=>`<figure class="card-example"><img src="assets/cartela-${lang}-${k}.webp" alt="${escape(alt)}" width="1600" height="900" loading="lazy"><figcaption>${escape(cap)}</figcaption></figure>`).join('');
  if(announce){document.getElementById('language-status').textContent=t.languageChanged;try{localStorage.setItem('gus-language',lang)}catch{}}
 }
 document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLanguage(b.dataset.lang,true)));
