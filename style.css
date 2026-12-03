@@ -49,3 +49,7 @@ a:focus-visible,button:focus-visible,[tabindex="-1"]:focus-visible{outline:3px s
 @media(max-width:900px){.cards-grid,.card-examples{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.release-tag{transform:none}}
 @media(forced-colors:active){.release-tag{border:2px solid CanvasText}}
+
+.dub-all{display:flex;flex-direction:column;gap:6px}.dub-all .textlink{display:inline-block}
+.dub-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}.dub-card{margin:0;border:1px solid #172B4633;min-width:0}.dub-card img{display:block;width:100%;height:auto}.dub-card figcaption{padding:18px 20px 22px;display:flex;flex-direction:column;gap:6px;font-size:1rem}.dub-char{font-family:Fredoka,Arial,sans-serif;font-weight:600;font-size:1.562rem;line-height:1.2}.dub-card .textlink{display:inline-block;padding:4px 0}
+@media(max-width:1050px){.dub-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:650px){.dub-grid{grid-template-columns:1fr}}

@@ -1,5 +1,14 @@
 const content={
   "ca": {
+    "dubNav": "Doblatge",
+    "dubTitle": "Les veus de GUS",
+    "dubIntro": "Fotografies de la sala de doblatge amb el personatge que posa veu cada actor o actriu. Cada imatge està disponible amb el logotip en català i en castellà, en JPG de 1440 × 900 px.",
+    "dubAllCa": "Descarrega-les totes en català (ZIP) →",
+    "dubAllEs": "Descarrega-les totes en castellà (ZIP) →",
+    "dubVoice": "Veu de {c}",
+    "dubDlCa": "Descarrega · Català",
+    "dubDlEs": "Descarrega · Castellà",
+    "dubAlt": "{a} a la sala de doblatge amb {c}, el personatge al qual posa veu, i el logotip de GUS.",
     "title": "GUS · Guia d’estil",
     "skip": "Salta al contingut",
     "nav0": "Introducció",
@@ -106,6 +115,15 @@ const content={
     "exAltDark": "Cartella d’exemple sobre fons blau nit: logotip en crema i l’etiqueta groga «2027 als cinemes»."
   },
   "es": {
+    "dubNav": "Doblaje",
+    "dubTitle": "Las voces de GUS",
+    "dubIntro": "Fotografías de la sala de doblaje con el personaje al que pone voz cada actor o actriz. Cada imagen está disponible con el logotipo en castellano y en catalán, en JPG de 1440 × 900 px.",
+    "dubAllCa": "Descárgalas todas en catalán (ZIP) →",
+    "dubAllEs": "Descárgalas todas en castellano (ZIP) →",
+    "dubVoice": "Voz de {c}",
+    "dubDlCa": "Descargar · Catalán",
+    "dubDlEs": "Descargar · Castellano",
+    "dubAlt": "{a} en la sala de doblaje con {c}, el personaje al que pone voz, y el logotipo de GUS.",
     "title": "GUS · Guía de estilo",
     "skip": "Saltar al contenido",
     "nav0": "Introducción",
@@ -212,6 +230,15 @@ const content={
     "exAltDark": "Cartela de ejemplo sobre fondo azul noche: logotipo en crema y la etiqueta amarilla «2027 en cines»."
   },
   "en": {
+    "dubNav": "Dubbing",
+    "dubTitle": "The voices of GUS",
+    "dubIntro": "Photos from the dubbing studio, each showing the actor with the character they voice. Every image comes with the logo in Spanish and in Catalan, as a 1440 × 900 px JPG.",
+    "dubAllCa": "Download all in Catalan (ZIP) →",
+    "dubAllEs": "Download all in Spanish (ZIP) →",
+    "dubVoice": "Voice of {c}",
+    "dubDlCa": "Download · Catalan",
+    "dubDlEs": "Download · Spanish",
+    "dubAlt": "{a} in the dubbing studio with {c}, the character they voice, and the GUS logo.",
     "title": "GUS · Style guide",
     "skip": "Skip to content",
     "nav0": "Introduction",
@@ -324,6 +351,7 @@ const colors=['#172B46','#FFF8E8','#2457A7','#F28C45','#386447','#F2C44E'];
 const productionColors=[{"hex": "#172B46", "cmyk": [67, 39, 0, 73], "ral": "5013", "ralName": "Cobalt blue"}, {"hex": "#FFF8E8", "cmyk": [0, 3, 9, 0], "ral": "9012", "ralName": "Clean room white"}, {"hex": "#2457A7", "cmyk": [78, 48, 0, 35], "ral": "5005", "ralName": "Signal blue"}, {"hex": "#F28C45", "cmyk": [0, 42, 71, 5], "ral": "2003", "ralName": "Pastel orange"}, {"hex": "#386447", "cmyk": [44, 0, 29, 61], "ral": "6001", "ralName": "Emerald green"}, {"hex": "#F2C44E", "cmyk": [0, 19, 68, 5], "ral": "1018", "ralName": "Zinc yellow"}];
 const folders={ca:'10B0WmSRFyyzsH1hbEU7BTeJKKL-b9bIK',es:'1OZHG7AUmMCCw9wBy-R3NZbzqZy18Z5f6',en:'1Xex2TM9Ds8coVDEXBKMSP4bgJGJ-Nc8E'};
 const assetLinks={"ca": {"h-black": {"file": "ca-h-black.png", "id": "1qXZEp8YG_TWl6wp13YJts2TVD_CSCaNM"}, "h-color": {"file": "ca-h-color.png", "id": "184gC-eSpreKswWF5zgdEmbxPtzWVNoDK"}, "h-white": {"file": "ca-h-white.png", "id": "1QlTWAPNavxPOT4btkDJgBBPkAo8s8no7"}, "stack-black": {"file": "ca-stack-black.png", "id": "1BRMJxs2lw7_BKNt4QBMl5ErPY7z4TnbF"}, "stack-color": {"file": "ca-stack-color.png", "id": "1AAkS0AJRN8JkADqCt_iWH2ZzOrG40n5X"}, "stack-white": {"file": "ca-stack-white.png", "id": "1ShBPpJTrIkLuevL7m61a1M3ggGe9RAAB"}}, "es": {"h-black": {"file": "es-h-black.png", "id": "1952nMDw32pUBxWC0oNn1IfjQmImAHPdB"}, "h-color": {"file": "es-h-color.png", "id": "1-qGh_FxnRy0RR0IwlAHCe8dsrr5LSxYL"}, "h-white": {"file": "es-h-white.png", "id": "1OtT7yR6mzvf6MKGkS_x76Sy9w-JOSrlJ"}, "stack-black": {"file": "es-stack-black.png", "id": "1FEfFowjbeMPgYl07eJQkHFBfyScBy1u4"}, "stack-color": {"file": "es-stack-color.png", "id": "1PxCl7dJODHkCWBzHv6we9ptX86kYcGVo"}, "stack-white": {"file": "es-stack-white.png", "id": "10rsVpu9vB-U4qzfeEN1LzS-a7oIoCCQt"}}, "en": {"h-black": {"file": "en-h-black.png", "id": "1tVnUVnJM-tShbTOMdZQWMJ8L_hd0DyoA"}, "h-color": {"file": "en-h-color.png", "id": "1G3NbhiZCwAgSUrlLGi56F8N_goDdSVwb"}, "h-white": {"file": "en-h-white.png", "id": "1gk_nuuWTWlwNQyoDie0p0Y4pfKYVKlMx"}, "stack-black": {"file": "en-stack-black.png", "id": "1C2ug4BbI9jyKWrSs8n2HDZGKefp5u6d9"}, "stack-color": {"file": "en-stack-color.png", "id": "1q3od3WYe1HubzovXKkH1JV7JRcmu4cMs"}, "stack-white": {"file": "en-stack-white.png", "id": "1PHb0ZQteHHgOBuQPzcarqwrYaF32nBnN"}}};
+const dubbing=[["fuzz-andreu-buenafuente","Fuzz","Andreu Buenafuente"],["ira-silvia-abril-1","Ira","Sílvia Abril"],["ira-silvia-abril-2","Ira","Sílvia Abril"],["kira-chenoa-1","Kira","Chenoa"],["kira-chenoa-2","Kira","Chenoa"],["kira-chenoa-3","Kira","Chenoa"],["beth-patty-bonet-1","Beth","Patty Bonet"],["beth-patty-bonet-2","Beth","Patty Bonet"],["beth-patty-bonet-3","Beth","Patty Bonet"]];
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const luminance=h=>{const v=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4);return v[0]*.2126+v[1]*.7152+v[2]*.0722};
 const contrast=(a,b)=>{const x=[luminance(a),luminance(b)].sort((a,b)=>a-b);return (x[1]+.05)/(x[0]+.05)};
@@ -352,6 +380,9 @@ const vname=v=>({black:t.black,white:t.white,color:t.cream,bicolor:t.bicolor}[v]
  document.getElementById('tag-demo').textContent=t.tagText;
  document.getElementById('tag-spec').innerHTML=t.tagSpec.map(x=>`<li>${escape(x)}</li>`).join('');
  document.getElementById('card-examples').innerHTML=[['clara',t.exLight,t.exAltLight],['fosca',t.exDark,t.exAltDark]].map(([k,cap,alt])=>`<figure class="card-example"><img src="assets/cartela-${lang}-${k}.webp" alt="${escape(alt)}" width="1600" height="900" loading="lazy"><figcaption>${escape(cap)}</figcaption></figure>`).join('');
+ const shown=lang==='ca'?'ca':'es';
+ document.getElementById('dub-all').innerHTML=`<a class="textlink" href="assets/doblatge/gus-doblatge-ca.zip" download>${escape(t.dubAllCa)}</a><a class="textlink" href="assets/doblatge/gus-doblaje-es.zip" download>${escape(t.dubAllEs)}</a>`;
+ document.getElementById('dub-grid').innerHTML=dubbing.map(([f,c,a])=>`<figure class="dub-card"><img src="assets/doblatge/${f}-${shown}.webp" alt="${escape(t.dubAlt.replace('{a}',a).replace('{c}',c))}" width="960" height="600" loading="lazy"><figcaption><strong class="dub-char">${escape(c)}</strong><span>${escape(t.dubVoice.replace('{c}',c))}: ${escape(a)}</span><a class="textlink" href="assets/doblatge/${f}-ca.jpg" download>${escape(t.dubDlCa)} →</a><a class="textlink" href="assets/doblatge/${f}-es.jpg" download>${escape(t.dubDlEs)} →</a></figcaption></figure>`).join('');
  if(announce){document.getElementById('language-status').textContent=t.languageChanged;try{localStorage.setItem('gus-language',lang)}catch{}}
 }
 document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLanguage(b.dataset.lang,true)));
