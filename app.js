@@ -1,5 +1,15 @@
 const content={
   "ca": {
+    "socialNav": "Xarxes socials",
+    "socialTitle": "Peces per a xarxes socials",
+    "socialIntro": "Peces llestes per publicar a Instagram en format storie (9:16, 1080 × 1920 px) i feed (4:5, 1080 × 1350 px), en català i en castellà.",
+    "preTitle": "Preestrena secreta",
+    "preDesc": "Crida a famílies per a una projecció abans de l’estrena. No revela el títol: només les orelles i les petjades d’en GUS fan intuir la pel·lícula.",
+    "fmtStory": "Storie · 9:16",
+    "fmtFeed": "Feed · 4:5",
+    "dlCa": "Descarrega · Català",
+    "dlEs": "Descarrega · Castellà",
+    "preAlt": "Peça de preestrena secreta sobre fons blau nit: etiqueta groga, titular en crema, botó taronja de places limitades i, a sota, unes orelles de gos i petjades grogues.",
     "dubNav": "Doblatge",
     "dubTitle": "Les veus de GUS",
     "dubIntro": "Fotografies de la sala de doblatge amb el personatge que posa veu cada actor o actriu. Cada imatge està disponible amb el logotip en català i en castellà, en JPG de 1440 × 900 px.",
@@ -115,6 +125,16 @@ const content={
     "exAltDark": "Cartella d’exemple sobre fons blau nit: logotip en crema i l’etiqueta groga «2027 als cinemes»."
   },
   "es": {
+    "socialNav": "Redes sociales",
+    "socialTitle": "Piezas para redes sociales",
+    "socialIntro": "Piezas listas para publicar en Instagram en formato storie (9:16, 1080 × 1920 px) y feed (4:5, 1080 × 1350 px), en castellano y en catalán.",
+    "preTitle": "Preestreno secreto",
+    "preDesc": "Llamamiento a familias para una proyección antes del estreno. No revela el título: solo las orejas y las huellas de GUS dejan intuir la película.",
+    "fmtStory": "Storie · 9:16",
+    "fmtFeed": "Feed · 4:5",
+    "dlCa": "Descargar · Catalán",
+    "dlEs": "Descargar · Castellano",
+    "preAlt": "Pieza de preestreno secreto sobre fondo azul noche: etiqueta amarilla, titular en crema, botón naranja de plazas limitadas y, abajo, unas orejas de perro y huellas amarillas.",
     "dubNav": "Doblaje",
     "dubTitle": "Las voces de GUS",
     "dubIntro": "Fotografías de la sala de doblaje con el personaje al que pone voz cada actor o actriz. Cada imagen está disponible con el logotipo en castellano y en catalán, en JPG de 1440 × 900 px.",
@@ -230,6 +250,16 @@ const content={
     "exAltDark": "Cartela de ejemplo sobre fondo azul noche: logotipo en crema y la etiqueta amarilla «2027 en cines»."
   },
   "en": {
+    "socialNav": "Social media",
+    "socialTitle": "Social media assets",
+    "socialIntro": "Ready-to-post Instagram assets in story (9:16, 1080 × 1920 px) and feed (4:5, 1080 × 1350 px) formats, in Spanish and Catalan.",
+    "preTitle": "Secret preview screening",
+    "preDesc": "A call for families to attend a screening before the release. The title stays hidden: only GUS’s ears and paw prints hint at the film.",
+    "fmtStory": "Story · 9:16",
+    "fmtFeed": "Feed · 4:5",
+    "dlCa": "Download · Catalan",
+    "dlEs": "Download · Spanish",
+    "preAlt": "Secret preview post on a night-blue background: yellow tag, cream headline, orange limited-places button and, at the bottom, a dog’s ears and yellow paw prints.",
     "dubNav": "Dubbing",
     "dubTitle": "The voices of GUS",
     "dubIntro": "Photos from the dubbing studio, each showing the actor with the character they voice. Every image comes with the logo in Spanish and in Catalan, as a 1440 × 900 px JPG.",
@@ -383,6 +413,7 @@ const vname=v=>({black:t.black,white:t.white,color:t.cream,bicolor:t.bicolor}[v]
  const shown=lang==='ca'?'ca':'es';
  document.getElementById('dub-all').innerHTML=`<a class="textlink" href="assets/doblatge/gus-doblatge-ca.zip" download>${escape(t.dubAllCa)}</a><a class="textlink" href="assets/doblatge/gus-doblaje-es.zip" download>${escape(t.dubAllEs)}</a>`;
  document.getElementById('dub-grid').innerHTML=dubbing.map(([f,c,a])=>`<figure class="dub-card"><img src="assets/doblatge/${f}-${shown}.webp" alt="${escape(t.dubAlt.replace('{a}',a).replace('{c}',c))}" width="960" height="600" loading="lazy"><figcaption><strong class="dub-char">${escape(c)}</strong><span>${escape(t.dubVoice.replace('{c}',c))}: ${escape(a)}</span><a class="textlink" href="assets/doblatge/${f}-ca.jpg" download="${escape(c+' - '+a)}_CAT.jpg">${escape(t.dubDlCa)} →</a><a class="textlink" href="assets/doblatge/${f}-es.jpg" download="${escape(c+' - '+a)}_ES.jpg">${escape(t.dubDlEs)} →</a></figcaption></figure>`).join('');
+ document.getElementById('social-campaigns').innerHTML=`<article class="social-campaign"><h3>${escape(t.preTitle)}</h3><p>${escape(t.preDesc)}</p><div class="social-grid">${[['storie',t.fmtStory,1080,1920],['feed',t.fmtFeed,1080,1350]].map(([k,label,w,h])=>`<figure class="social-card"><img src="assets/rrss/preestreno-secreto-${k}-${shown}.webp" alt="${escape(t.preAlt)}" width="${w}" height="${h}" loading="lazy"><figcaption><strong>${escape(label)}</strong><a class="textlink" href="assets/rrss/preestreno-secreto-${k}-ca.jpg" download="Preestrena_secreta_${k}_CAT.jpg">${escape(t.dlCa)} →</a><a class="textlink" href="assets/rrss/preestreno-secreto-${k}-es.jpg" download="Preestreno_secreto_${k}_ES.jpg">${escape(t.dlEs)} →</a></figcaption></figure>`).join('')}</div></article>`;
  if(announce){document.getElementById('language-status').textContent=t.languageChanged;try{localStorage.setItem('gus-language',lang)}catch{}}
 }
 document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLanguage(b.dataset.lang,true)));
