@@ -56,19 +56,19 @@ header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px s
 .bd h3{font-size:20px;font-weight:600}
 .meta{font-size:15px;color:var(--soft);margin:0}
 .th3{display:flex;align-items:flex-start;gap:10px}
-.th3 h3{flex:1;margin-top:8px}
+.th3 h3{flex:1;margin-top:6px}
 .acts{display:flex;gap:6px;flex:none}
-.ib{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;padding:0;text-decoration:none}
+.ib{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:0;background:#172B460d;color:var(--ink);cursor:pointer;padding:0;text-decoration:none}
 .ib svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.ib:hover{background:#172B461a}
+.ib:hover{background:var(--ink);color:var(--bg)}
 .ib.d{background:var(--act);border-color:var(--act);color:#172B46}
 .ib.d:hover{filter:brightness(1.06)}
-.pills{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px;padding-top:6px}
-.pill{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:36px;padding:0 10px;border:2px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font-weight:700;font-size:14px;line-height:1;white-space:nowrap;text-decoration:none}
-.pill svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.pills{margin-top:auto;display:flex;flex-wrap:wrap;gap:4px;padding-top:6px}
+.pill{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:0 9px;border-radius:999px;background:#172B460d;color:var(--ink);font-weight:700;font-size:14px;line-height:1;white-space:nowrap;text-decoration:none}
+.pill svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .pill:hover{background:var(--ink);color:var(--bg)}
 .pill:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-.wide .pill{flex:1 1 100%;justify-content:flex-start}
+.wide{flex-direction:column;align-items:flex-start}
 .off{margin-top:auto;font-weight:700;color:var(--soft)}
 #lb{border:0;padding:0;background:transparent;max-width:min(94vw,1200px);max-height:94vh}
 #lb::backdrop{background:#0b1626e6}
