@@ -55,9 +55,21 @@ header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px s
 .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
 .bd h3{font-size:20px;font-weight:600}
 .meta{font-size:15px;color:var(--soft);margin:0}
-.dl{margin-top:auto;display:flex;align-items:center;justify-content:center;text-align:center;gap:8px;min-height:48px;padding:6px 10px;border-radius:12px;background:var(--act);color:#172B46;font-weight:700;text-decoration:none}
-.dl:hover{filter:brightness(1.06)}
-.dl.off{background:#172B460f;color:var(--soft)}
+.th3{display:flex;align-items:flex-start;gap:10px}
+.th3 h3{flex:1;margin-top:8px}
+.acts{display:flex;gap:6px;flex:none}
+.ib{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;padding:0;text-decoration:none}
+.ib svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ib:hover{background:#172B461a}
+.ib.d{background:var(--act);border-color:var(--act);color:#172B46}
+.ib.d:hover{filter:brightness(1.06)}
+.off{margin-top:auto;font-weight:700;color:var(--soft)}
+#lb{border:0;padding:0;background:transparent;max-width:min(94vw,1200px);max-height:94vh}
+#lb::backdrop{background:#0b1626e6}
+#lb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px}
+#lb img{max-width:100%;max-height:calc(94vh - 90px);object-fit:contain;border-radius:8px;display:block}
+#lb figcaption{color:#FFF8E8;font-family:Fredoka;font-weight:600;font-size:20px;text-align:center}
+#lb .x{position:fixed;top:16px;right:16px;border-color:#FFF8E8;color:#FFF8E8;background:#172B46}
 [role=tablist]{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0;padding:6px;background:#172B460d;border-radius:999px;width:fit-content;max-width:100%}
 [role=tab]{font:inherit;font-family:Fredoka,system-ui,sans-serif;font-weight:600;font-size:18px;min-height:48px;padding:0 22px;border:0;border-radius:999px;background:transparent;color:var(--ink);cursor:pointer}
 [role=tab]:hover{background:#172B461a}
@@ -87,6 +99,7 @@ footer a{font-weight:700;color:var(--ink)}
   </section>
  </div>
  <div class="wrap" id="shelves"></div>
+ <dialog id="lb"><button type="button" class="ib x" id="lbx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="sr"></span></button><figure><img id="lbi" alt=""><figcaption id="lbc"></figcaption></figure></dialog>
  <footer><div class="wrap"><p><span data-t="foot"></span> <a id="to-guide2" href="/" data-t="siteGuide"></a>.</p></div></footer>
 </main>
 <p class="sr" role="status" aria-live="polite" id="status"></p>
@@ -100,7 +113,7 @@ const T={
  ca:{title:'GUS · Marketing Tool Kit',skip:'Salta al contingut',home:'GUS, el gos pigall. Inici del Marketing Tool Kit',langL:'Idioma de la web',catL:'Categories',siteGuide:'Guia d’estil',
   intro:'Tot el material de la pel·lícula a punt per descarregar: cartells, tràilers, xarxes socials i activitats. Tria una categoria.',
   foot:'Busques com fer servir el logotip, els colors o la tipografia? Ho trobaràs a la',soon:'Aviat',
-  dl:'Descarrega',drive:'Obre a Drive',newTab:'(s’obre en una pestanya nova)',all:'Descarrega-ho tot',back:'↑ Torna a les categories',
+  dl:'Descarrega',drive:'Obre a Drive',dlDrive:'Descarrega des de Drive',view:'Veure en gran',close:'Tanca',newTab:'(s’obre en una pestanya nova)',all:'Descarrega-ho tot',back:'↑ Torna a les categories',
   L:{es:'castellà',ca:'català',en:'anglès'},siteChanged:'Idioma canviat a català',onlyLang:'només en',
   S:{posters:['Cartells','Cartells oficials per a cinemes i espais. 70 × 100 cm, a punt per a impremta.'],trailers:['Tràilers','Tràilers oficials per compartir i projectar.'],social:['Xarxes socials','Peces per a Instagram, Facebook i butlletins.'],activities:['Activitats per imprimir','Dibuixos per pintar, laberints i diplomes per a les sessions al cinema.'],events:['Material per a esdeveniments','Adhesius, GIF i accessoris de photocall per a les preestrenes.']},
   tabsL:'Tipus de peça',P:{posts:['Posts de personatges','Primers posts dels personatges en tots els formats.'],preview:['Preestrena','Convocatòria de la preestrena per a famílies: Instagram i butlletí.'],dubbing:['Doblatge','Cada actor i actriu amb el seu personatge i el logotip. JPG de 1440 × 900.']},
@@ -110,7 +123,7 @@ const T={
  es:{title:'GUS · Marketing Tool Kit',skip:'Saltar al contenido',home:'GUS, el perro guía. Inicio del Marketing Tool Kit',langL:'Idioma de la web',catL:'Categorías',siteGuide:'Guía de estilo',
   intro:'Todo el material de la película listo para descargar: carteles, tráilers, redes sociales y actividades. Elige una categoría.',
   foot:'¿Buscas cómo usar el logo, los colores o la tipografía? Está en la',soon:'Próximamente',
-  dl:'Descargar',drive:'Abrir en Drive',newTab:'(se abre en una pestaña nueva)',all:'Descargar todo',back:'↑ Volver a las categorías',
+  dl:'Descargar',drive:'Abrir en Drive',dlDrive:'Descargar desde Drive',view:'Ver en grande',close:'Cerrar',newTab:'(se abre en una pestaña nueva)',all:'Descargar todo',back:'↑ Volver a las categorías',
   L:{es:'castellano',ca:'catalán',en:'inglés'},siteChanged:'Idioma cambiado a castellano',onlyLang:'solo en',
   S:{posters:['Carteles','Carteles oficiales para cines y espacios. 70 × 100 cm, listos para imprenta.'],trailers:['Tráilers','Tráilers oficiales para compartir y proyectar.'],social:['Redes sociales','Piezas para Instagram, Facebook y newsletters.'],activities:['Actividades imprimibles','Dibujos para colorear, laberintos y diplomas para las sesiones en el cine.'],events:['Material para eventos','Stickers, GIF y accesorios de photocall para los preestrenos.']},
   tabsL:'Tipo de pieza',P:{posts:['Posts de personajes','Primeros posts de los personajes en todos los formatos.'],preview:['Preestreno','Convocatoria del preestreno para familias: Instagram y newsletter.'],dubbing:['Doblaje','Cada actor y actriz con su personaje y el logo. JPG de 1440 × 900.']},
@@ -120,7 +133,7 @@ const T={
  en:{title:'GUS · Marketing Tool Kit',skip:'Skip to content',home:'Gus the Guide Dog. Marketing Tool Kit home',langL:'Website language',catL:'Categories',siteGuide:'Style guide',
   intro:'All the film’s materials, ready to download: posters, trailers, social media and activities. Choose a category.',
   foot:'Looking for how to use the logo, colours or type? It’s all in the',soon:'Coming soon',
-  dl:'Download',drive:'Open in Drive',newTab:'(opens in a new tab)',all:'Download all',back:'↑ Back to categories',
+  dl:'Download',drive:'Open in Drive',dlDrive:'Download from Drive',view:'View larger',close:'Close',newTab:'(opens in a new tab)',all:'Download all',back:'↑ Back to categories',
   L:{es:'Spanish',ca:'Catalan',en:'English'},siteChanged:'Language changed to English',onlyLang:'only in',
   S:{posters:['Posters','Official posters for cinemas and venues. 70 × 100 cm, print-ready.'],trailers:['Trailers','Official trailers to share and screen.'],social:['Social media','Assets for Instagram, Facebook and newsletters.'],activities:['Printable activities','Colouring sheets, mazes and certificates for cinema sessions.'],events:['Event material','Stickers, GIFs and photo booth props for premieres.']},
   tabsL:'Asset type',P:{posts:['Character posts','First character posts, in every format.'],preview:['Preview','Family preview screening call-out: Instagram and newsletter.'],dubbing:['Dubbing','Each voice actor with their character and the logo. 1440 × 900 JPG.']},
@@ -157,17 +170,22 @@ function item(it,t){
  const name=it.k?t.I[it.k]:it.name;const l=pick(it);
  const img=it.img?it.img.replace('{l}',l):'';
  const alt=it.c?t.alt.replace('{c}',it.c).replace('{a}',it.a):(it.k&&t.A[it.k])||'';
- let btn;
- if(!it.ok)btn=`<span class="dl off">${esc(t.soon)}</span>`;
- else if(it.url)btn=`<a class="dl" href="${it.url}" target="_blank" rel="noopener">${esc(t.drive)}<span class="sr"> · ${esc(name)} ${esc(t.newTab)}</span></a>`;
- else btn=`<a class="dl" href="${it.file.replace('{l}',l)}" download="${esc(it.dn.replace('{L}',LC[l]))}">${esc(t.dl)} · ${esc(t.L[l])}<span class="sr"> · ${esc(name)}</span></a>`;
+ const EYE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+ const ARR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>';
+ let acts='',off='';
+ if(!it.ok)off=`<p class="off">${esc(t.soon)}</p>`;
+ else{
+  const big=it.file?it.file.replace('{l}',l):img;
+  if(img)acts+=`<button type="button" class="ib" data-view="${big}" data-cap="${esc(name)}" data-alt="${esc(alt)}">${EYE}<span class="sr">${esc(t.view)} · ${esc(name)}</span></button>`;
+  if(it.url)acts+=`<a class="ib d" href="${it.url}" target="_blank" rel="noopener">${ARR}<span class="sr">${esc(t.dlDrive)} · ${esc(name)} ${esc(t.newTab)}</span></a>`;
+  else acts+=`<a class="ib d" href="${it.file.replace('{l}',l)}" download="${esc(it.dn.replace('{L}',LC[l]))}">${ARR}<span class="sr">${esc(t.dl)} · ${esc(name)} · ${esc(t.L[l])}</span></a>`;
+ }
  const note=it.langs&&!it.langs.includes(fl)?`<p class="meta">${esc(t.onlyLang)} ${esc(t.L.es)} / ${esc(t.L.ca)}</p>`:'';
- return `<li class="item"><div class="pic${img?'':' ph'}">${img?`<img src="${img}" alt="${esc(alt)}" loading="lazy">`:esc(name)}</div><div class="bd"><h3>${esc(name)}</h3><p class="meta">${esc(it.meta)}</p>${note}${btn}</div></li>`;
+ return `<li class="item"><div class="pic${img?'':' ph'}">${img?`<img src="${img}" alt="${esc(alt)}" loading="lazy">`:esc(name)}</div><div class="bd"><div class="th3"><h3>${esc(name)}</h3>${acts?`<div class="acts">${acts}</div>`:''}</div><p class="meta">${esc(it.meta)}</p>${note}${off}</div></li>`;
 }
 const grid=(g,t)=>`<ul class="grid" style="--ar:${g.ar}${g.fit?';--fit:'+g.fit:''}">${g.items.map(i=>item(i,t)).join('')}</ul>`;
 function allBtn(g,t,h){
  if(g.zip){const l=g.zip[fl]?fl:'es';return `<a class="all" href="${g.zip[l]}" download>${esc(t.all)} · ${esc(t.L[l])}<span class="sr"> · ${esc(h)} (ZIP)</span></a>`}
- if(g.all)return `<a class="all" href="${g.all}" target="_blank" rel="noopener">${esc(t.drive)}<span class="sr"> · ${esc(h)} ${esc(t.newTab)}</span></a>`;
  return '';
 }
 function render(){
@@ -207,6 +225,11 @@ function go(id){
  const sec=document.getElementById(id);if(!sec)return false;const h=sec.matches('h1')?sec:sec.querySelector('h2[tabindex]');sec.scrollIntoView();(h||sec).focus({preventScroll:true});return true;
 }
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(id==='main')return;if(go(id)){e.preventDefault();try{history.replaceState(null,'','#'+id)}catch(x){}}});
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi');let lbFrom=null;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b)return;lbFrom=b;lbi.src=b.dataset.view;lbi.alt=b.dataset.alt;document.getElementById('lbc').textContent=b.dataset.cap;document.querySelector('#lbx .sr').textContent=T[site].close;lb.setAttribute('aria-label',b.dataset.cap);lb.showModal();document.getElementById('lbx').focus()});
+document.getElementById('lbx').addEventListener('click',()=>lb.close());
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+lb.addEventListener('close',()=>{lbi.removeAttribute('src');if(lbFrom&&document.contains(lbFrom))lbFrom.focus()});
 render();
 if(location.hash)go(location.hash.slice(1));
 }
