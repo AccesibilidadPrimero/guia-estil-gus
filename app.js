@@ -1,5 +1,8 @@
 const content={
   "ca": {
+    "siteGuide": "Guia d’estil",
+    "siteKit": "Marketing Tool Kit",
+    "sitesLabel": "Webs de GUS",
     "socialNav": "Xarxes socials",
     "socialTitle": "Peces per a xarxes socials",
     "socialIntro": "Peces llestes per publicar a Instagram en format storie (9:16, 1080 × 1920 px) i feed (4:5, 1080 × 1350 px), en català i en castellà.",
@@ -124,6 +127,9 @@ const content={
     "exAltDark": "Cartella d’exemple sobre fons blau nit: logotip en crema i l’etiqueta groga «2027 als cinemes»."
   },
   "es": {
+    "siteGuide": "Guía de estilo",
+    "siteKit": "Marketing Tool Kit",
+    "sitesLabel": "Webs de GUS",
     "socialNav": "Redes sociales",
     "socialTitle": "Piezas para redes sociales",
     "socialIntro": "Piezas listas para publicar en Instagram en formato storie (9:16, 1080 × 1920 px) y feed (4:5, 1080 × 1350 px), en castellano y en catalán.",
@@ -248,6 +254,9 @@ const content={
     "exAltDark": "Cartela de ejemplo sobre fondo azul noche: logotipo en crema y la etiqueta amarilla «2027 en cines»."
   },
   "en": {
+    "siteGuide": "Style guide",
+    "siteKit": "Marketing Tool Kit",
+    "sitesLabel": "GUS websites",
     "socialNav": "Social media",
     "socialTitle": "Social media assets",
     "socialIntro": "Ready-to-post Instagram assets in story (9:16, 1080 × 1920 px) and feed (4:5, 1080 × 1350 px) formats, in Spanish and Catalan.",
@@ -387,7 +396,7 @@ function setLanguage(lang,announce=false){
  document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=t[el.dataset.t]??''});
  document.querySelectorAll('[data-aria]').forEach(el=>el.setAttribute('aria-label',t[el.dataset.aria]));
  document.querySelectorAll('[data-lang]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.lang===lang)));
- document.querySelector('.brand').setAttribute('aria-label',t.home);document.querySelector('nav').setAttribute('aria-label',t.navLabel);document.querySelector('.language').setAttribute('aria-label',t.languageLabel);
+ document.querySelector('.brand').setAttribute('aria-label',t.home);document.querySelector('header nav:not(.sites)').setAttribute('aria-label',t.navLabel);document.querySelector('.language').setAttribute('aria-label',t.languageLabel);
  const brand=document.getElementById('brand-logo');brand.src=`assets/${lang}-h-black.png`;brand.alt=t.alt;
 const vname=v=>({black:t.black,white:t.white,color:t.cream,bicolor:t.bicolor}[v]);
  const image=(kind,cls='',decorative=false)=>{const [layout,version]=kind.split('-');const alt=decorative?'':t.alt+' · '+(layout==='stack'?t.vertical:t.horizontal)+' · '+vname(version);return `<img class="${cls}" src="assets/${lang}-${kind}.png" alt="${escape(alt)}" loading="lazy">`};
@@ -407,12 +416,7 @@ const vname=v=>({black:t.black,white:t.white,color:t.cream,bicolor:t.bicolor}[v]
  document.getElementById('tag-demo').textContent=t.tagText;
  document.getElementById('tag-spec').innerHTML=t.tagSpec.map(x=>`<li>${escape(x)}</li>`).join('');
  document.getElementById('card-examples').innerHTML=[['clara',t.exLight,t.exAltLight],['fosca',t.exDark,t.exAltDark]].map(([k,cap,alt])=>`<figure class="card-example"><img src="assets/cartela-${lang}-${k}.webp" alt="${escape(alt)}" width="1600" height="900" loading="lazy"><figcaption>${escape(cap)}</figcaption></figure>`).join('');
- const shown=lang==='ca'?'ca':'es';
- document.getElementById('dub-all').innerHTML=`<a class="textlink" href="assets/doblatge/gus-doblatge-ca.zip" download>${escape(t.dubAllCa)}</a><a class="textlink" href="assets/doblatge/gus-doblaje-es.zip" download>${escape(t.dubAllEs)}</a>`;
- document.getElementById('dub-grid').innerHTML=dubbing.map(([f,c,a])=>`<figure class="dub-card"><img src="assets/doblatge/${f}-${shown}.webp" alt="${escape(t.dubAlt.replace('{a}',a).replace('{c}',c))}" width="960" height="600" loading="lazy"><figcaption><strong class="dub-char">${escape(c)}</strong><span>${escape(t.dubVoice.replace('{c}',c))}: ${escape(a)}</span><a class="textlink" href="assets/doblatge/${f}-ca.jpg" download="${escape(c+' - '+a)}_CAT.jpg">${escape(t.dubDlCa)} →</a><a class="textlink" href="assets/doblatge/${f}-es.jpg" download="${escape(c+' - '+a)}_ES.jpg">${escape(t.dubDlEs)} →</a></figcaption></figure>`).join('');
- {const fm={storie:[t.fmtStory,1080,1920],feed:[t.fmtFeed,1080,1350]};const sel=window.socialFmt||'storie';const box=document.getElementById('social-campaigns');
- box.innerHTML=`<article class="social-campaign"><h3>${escape(t.preTitle)}</h3><div class="social-switch" role="group" aria-label="${escape(t.preTitle)}">${Object.keys(fm).map(k=>`<button type="button" data-fmt="${k}" aria-pressed="${k===sel}">${escape(fm[k][0])}</button>`).join('')}</div>${Object.keys(fm).map(k=>`<figure class="social-card social-${k}"${k===sel?'':' hidden'}><img src="assets/rrss/preestreno-secreto-${k}-${shown}.webp" alt="${escape(t.preAlt)}" width="${fm[k][1]}" height="${fm[k][2]}" loading="lazy"><figcaption><a class="textlink" href="assets/rrss/preestreno-secreto-${k}-ca.jpg" download="Preestrena_secreta_${k}_CAT.jpg">${escape(t.dlCa)} →</a><a class="textlink" href="assets/rrss/preestreno-secreto-${k}-es.jpg" download="Preestreno_secreto_${k}_ES.jpg">${escape(t.dlEs)} →</a></figcaption></figure>`).join('')}</article>`;
- box.querySelectorAll('.social-switch button').forEach(b=>b.addEventListener('click',()=>{window.socialFmt=b.dataset.fmt;box.querySelectorAll('.social-switch button').forEach(x=>x.setAttribute('aria-pressed',x===b));box.querySelectorAll('.social-card').forEach(f=>f.hidden=!f.classList.contains('social-'+b.dataset.fmt));}));}
+ document.getElementById('to-kit').href='https://toolkit.'+{ca:'guselgospigall.com',es:'guselperroguia.com',en:'gustheguidedog.com'}[lang]+'/';
  if(announce){document.getElementById('language-status').textContent=t.languageChanged;try{localStorage.setItem('gus-language',lang)}catch{}}
 }
 document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLanguage(b.dataset.lang,true)));
@@ -420,4 +424,5 @@ document.documentElement.classList.add('js');
 const hostLang={'guselgospigall.com':'ca','guselperroguia.com':'es','gustheguidedog.com':'en'};
 let initial=Object.entries(hostLang).find(([d])=>location.hostname===d||location.hostname.endsWith('.'+d))?.[1]||'ca';try{const saved=localStorage.getItem('gus-language');if(content[saved])initial=saved}catch{}
 setLanguage(initial);
+{const old={'#dub':'dubbing','#social':'social'}[location.hash];if(old)location.replace('https://toolkit.'+{ca:'guselgospigall.com',es:'guselperroguia.com',en:'gustheguidedog.com'}[initial]+'/#'+old);}
 document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('click',()=>{const target=document.getElementById(link.getAttribute('href').slice(1));if(target){target.focus({preventScroll:true})}}));

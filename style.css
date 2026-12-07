@@ -58,3 +58,11 @@ a:focus-visible,button:focus-visible,[tabindex="-1"]:focus-visible{outline:3px s
 @media(max-width:650px){.social-grid{grid-template-columns:1fr}}
 .social-switch{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 24px}.social-switch button{font:inherit;font-weight:700;font-size:1rem;min-height:44px;padding:10px 22px;border:2px solid #172B46;border-radius:999px;background:#fff;color:#172B46;cursor:pointer}.social-switch button[aria-pressed=true]{background:#172B46;color:#FFF8E8}.social-switch button:focus-visible{outline:3px solid #2457A7;outline-offset:3px}.social-card[hidden]{display:none}.social-storie{max-width:380px}.social-feed{max-width:500px}
 @media (forced-colors:active){.social-switch button[aria-pressed=true]{border-width:4px;text-decoration:underline}}
+header:has(nav.sites){flex-wrap:wrap}
+header nav.sites{order:-1;flex:0 0 100%;display:flex;justify-content:flex-start;flex-wrap:wrap;gap:6px;margin:-6px 0 2px;padding-bottom:12px;border-bottom:1px solid #172B461f}
+header nav.sites a{font-family:Fredoka,system-ui,sans-serif;font-weight:600;font-size:1.0625rem;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid transparent;text-decoration:none}
+header nav.sites a:hover{border-color:#172B4633;text-decoration:none}
+header nav.sites a[aria-current=page]{background:#172B46;color:#FFF8E8}
+header nav.sites a:focus-visible{outline:3px solid #2457A7;outline-offset:3px}
+@media(max-width:650px){header nav.sites a{flex:1;justify-content:center;padding:0 8px;font-size:1rem}}
+@media print{header nav.sites{display:none}}

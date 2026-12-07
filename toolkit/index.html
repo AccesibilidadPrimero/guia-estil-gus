@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GUS · Marketing Tool Kit</title>
+<link rel="icon" href="/favicon.ico">
+<style>
+@font-face{font-family:Atkinson;src:url(/assets/atkinson.ttf);font-weight:200 800;font-display:swap}
+@font-face{font-family:Fredoka;src:url(/assets/fredoka.ttf);font-weight:300 700;font-display:swap}
+:root{color-scheme:light;--bg:#FFF8E8;--card:#fff;--ink:#172B46;--soft:#46566C;--line:#172B4626;--act:#F28C45;--sun:#F2C44E;--focus:#2457A7}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:150px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Atkinson,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.skip{position:absolute;left:16px;top:-80px;z-index:30;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;font-weight:700;text-decoration:none}.skip:focus{top:12px}
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:24px;min-height:76px;flex-wrap:wrap}
+.logo img{display:block;height:40px;width:auto}
+.tabs{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+.tabs a{display:flex;align-items:center;min-height:48px;padding:0 18px;border-radius:999px;font-family:Fredoka;font-weight:600;font-size:18px;text-decoration:none;border:2px solid transparent;white-space:nowrap}
+.tabs a:hover{border-color:var(--line)}
+.tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.language{margin-left:auto;display:flex;gap:4px}
+.language button{font:inherit;font-weight:700;font-size:15px;background:none;border:0;border-bottom:3px solid transparent;color:var(--ink);min-width:44px;min-height:44px;cursor:pointer}
+.language button[aria-pressed=true]{border-color:var(--ink)}
+@media(max-width:700px){.bar{gap:8px;padding-block:10px}.sites{order:3;width:100%}.tabs li{flex:1}.tabs a{justify-content:center;font-size:16px;padding:0 8px}.logo img{height:32px}html{scroll-padding-top:170px}}
+.intro{padding:48px 0 20px}
+.intro h1{font-size:clamp(34px,5vw,52px)}
+.intro p{max-width:62ch;color:var(--soft);margin:12px 0 0;font-size:19px}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px;list-style:none;padding:0;margin:28px 0 0}
+.cats a{display:grid;grid-template-columns:88px 1fr;gap:14px;align-items:center;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;text-decoration:none;min-height:112px}
+.cats a:hover{border-color:var(--ink)}
+.cats .th{width:88px;height:88px;border-radius:10px;background:#172B46 center/cover;display:grid;place-items:center;color:#FFF8E8;font-family:Fredoka;font-weight:600;font-size:13px;text-align:center;padding:6px}
+.cats strong{font-family:Fredoka;font-size:21px;font-weight:600;display:block}
+.cats .c{font-size:15px;color:var(--soft)}
+.tools{background:var(--bg);border-block:1px solid var(--line);margin-top:28px}
+.tools .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;padding-block:10px}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+legend{float:left;font-weight:700;margin-right:6px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;margin:0}
+.chip span{display:flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:999px;font-weight:700;cursor:pointer}
+.chip input:checked+span{background:var(--ink);color:var(--bg)}
+.chip input:checked+span::before{content:"✓\00a0"}
+.chip input:focus-visible+span{outline:3px solid var(--focus);outline-offset:3px}
+.only{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700;cursor:pointer}
+.only input{width:22px;height:22px;accent-color:#172B46}
+.shelf{padding:56px 0 8px;border-bottom:1px solid var(--line)}
+.shead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px}
+.shead h2{font-size:clamp(28px,3.6vw,40px)}
+.shead h2:focus{outline:none}
+.shead p{margin:8px 0 0;color:var(--soft);max-width:60ch}
+.alls{display:flex;flex-wrap:wrap;gap:10px}
+.all{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;border:2px solid var(--ink);font-weight:700;text-decoration:none;white-space:nowrap}
+.all:hover{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:20px;list-style:none;padding:0;margin:26px 0 0}
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.item[hidden]{display:none}
+.pic{aspect-ratio:var(--ar,16/10);background:#172B46;display:grid;place-items:center;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pic.ph{color:#FFF8E8;font-family:Fredoka;font-weight:600;font-size:24px;text-align:center;padding:12px;background:repeating-linear-gradient(135deg,#172B46 0 18px,#1c3354 18px 36px)}
+.bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.bd h3{font-size:20px;font-weight:600}
+.meta{font-size:15px;color:var(--soft);margin:0}
+.st{align-self:flex-start;font-size:14px;font-weight:700;padding:3px 10px;border-radius:999px;background:#E3F1E1;color:#1E5A2B}
+.st.soon{background:var(--sun);color:#172B46}
+.dl{margin-top:auto;display:flex;align-items:center;justify-content:center;text-align:center;gap:8px;min-height:48px;padding:6px 10px;border-radius:12px;background:var(--act);color:#172B46;font-weight:700;text-decoration:none;border:2px solid #172B46}
+.dl:hover{filter:brightness(1.06)}
+.dl.off{background:transparent;color:var(--soft);border:2px dashed #172B4655}
+.back{display:inline-block;margin:22px 0 0;font-weight:700;padding:10px 0}
+footer{padding:48px 0 64px;color:var(--soft)}
+footer a{font-weight:700;color:var(--ink)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-t="skip">Skip to content</a>
+<header>
+ <div class="wrap bar">
+  <a class="logo" href="#main" id="home"><img id="logo" src="/assets/en-h-bicolor.png" alt="" width="210" height="64"></a>
+  <nav class="sites" id="sites"><ul class="tabs">
+   <li><a id="to-guide" href="/" data-t="siteGuide">Style guide</a></li>
+   <li><a href="#main" aria-current="page" data-t="siteKit">Marketing Tool Kit</a></li>
+  </ul></nav>
+  <div class="language" role="group" id="langs"><button type="button" lang="ca" data-lang="ca" aria-label="Català">CAT</button><button type="button" lang="es" data-lang="es" aria-label="Castellano">ES</button><button type="button" lang="en" data-lang="en" aria-label="English">EN</button></div>
+ </div>
+</header>
+<main id="main" tabindex="-1">
+ <div class="wrap">
+  <section class="intro" aria-labelledby="t">
+   <h1 id="t" tabindex="-1">Marketing Tool Kit</h1>
+   <p data-t="intro"></p>
+   <nav id="catnav"><ul class="cats" id="cats"></ul></nav>
+  </section>
+ </div>
+ <div class="tools">
+  <div class="wrap">
+   <fieldset id="fl"><legend data-t="fileLang"></legend>
+    <label class="chip"><input type="radio" name="fl" value="es"><span>Castellano</span></label>
+    <label class="chip"><input type="radio" name="fl" value="ca"><span>Català</span></label>
+    <label class="chip"><input type="radio" name="fl" value="en"><span>English</span></label>
+   </fieldset>
+   <label class="only"><input type="checkbox" id="only"> <span data-t="only"></span></label>
+  </div>
+ </div>
+ <div class="wrap" id="shelves"></div>
+ <footer><div class="wrap"><p><span data-t="foot"></span> <a id="to-guide2" href="/" data-t="siteGuide"></a>.</p></div></footer>
+</main>
+<p class="sr" role="status" aria-live="polite" id="status"></p>
+<script>
+{
+const D='https://drive.google.com/drive/folders/';
+const F={posters:D+'1bk2vstOcgCvgiHPxj2TpPgAVp7gydwaE?usp=drive_link',trailers:D+'1hZDEuHQsNnY1KwyImnbXqyj2Z3Gv_cdz?usp=drive_link',social:D+'1tQwn6WmiSIyK3mLMnLbcuztJIK8VXLs6?usp=drive_link',print:D+'1OCpXsqa_L2ird2WSrAtVzYX_YDd3qL9t?usp=drive_link',events:D+'1LuHjwxyTNb-6R7cHXlYuWj9Rsz3OlJwy?usp=drive_link'};
+const HOST={ca:'guselgospigall.com',es:'guselperroguia.com',en:'gustheguidedog.com'};
+const GUIDE={ca:'https://guia-estil.guselgospigall.com/',es:'https://guia-estilo.guselperroguia.com/',en:'https://style-guide.gustheguidedog.com/'};
+const T={
+ ca:{title:'GUS · Marketing Tool Kit',skip:'Salta al contingut',home:'GUS, el gos pigall. Inici del Marketing Tool Kit',sitesL:'Webs de GUS',langL:'Idioma de la web',catL:'Categories',siteGuide:'Guia d’estil',siteKit:'Marketing Tool Kit',
+  intro:'Tot el material de la pel·lícula a punt per descarregar: cartells, tràilers, xarxes socials, fotos del doblatge i activitats. Tria una categoria.',
+  fileLang:'Idioma dels arxius',only:'Amaga el que encara no està disponible',foot:'Busques com fer servir el logotip, els colors o la tipografia? Ho trobaràs a la',
+  avail:n=>n+(n>1?' disponibles':' disponible'),soonN:n=>n+' en camí',soon:'Aviat',ok:'Disponible',later:'Encara no disponible',
+  dl:'Descarrega',drive:'Obre a Drive',newTab:'(s’obre en una pestanya nova)',all:'Descarrega-ho tot',in:'en',back:'↑ Torna a les categories',
+  L:{es:'castellà',ca:'català',en:'anglès'},changed:'Els arxius es descarregaran en ',siteChanged:'Idioma canviat a català',
+  S:{posters:['Cartells','Cartells oficials per a cinemes i espais. 70 × 100 cm, a punt per a impremta.'],trailers:['Tràilers','Tràilers oficials per compartir i projectar.'],social:['Xarxes socials','Peces per a Instagram, Facebook i butlletins, en tots els formats.'],dubbing:['Fotos del doblatge','Cada actor i actriu amb el seu personatge i el logotip. JPG de 1440 × 900.'],activities:['Activitats per imprimir','Dibuixos per pintar, laberints i diplomes per a les sessions al cinema.'],events:['Material per a esdeveniments','Adhesius, GIF i accessoris de photocall per a les preestrenes.']},
+  I:{gus1:'Gus · cartell 1',gus2:'Gus · cartell 2',ernie1:'Ernie · cartell 1',ernie2:'Ernie · cartell 2',friends:'Cartells dels amics de Gus',trailer:'Tràilers oficials',preS:'Preestrena secreta · storie',preF:'Preestrena secreta · feed',nlB:'Butlletí preestrena · bàner',nlQ:'Butlletí preestrena · quadrat',posts:'Posts de personatges',reels:'Reels',count:'Compte enrere',meet:'Coneix els personatges',colour:'Dibuixos per pintar',maze:'Laberints',cert:'Diplomes',stick:'Adhesius i GIF',booth:'Accessoris de photocall'},
+  alt:'{c}, amb la veu de {a}',onlyLang:'només en'},
+ es:{title:'GUS · Marketing Tool Kit',skip:'Saltar al contenido',home:'GUS, el perro guía. Inicio del Marketing Tool Kit',sitesL:'Webs de GUS',langL:'Idioma de la web',catL:'Categorías',siteGuide:'Guía de estilo',siteKit:'Marketing Tool Kit',
+  intro:'Todo el material de la película listo para descargar: carteles, tráilers, redes sociales, fotos del doblaje y actividades. Elige una categoría.',
+  fileLang:'Idioma de los archivos',only:'Ocultar lo que aún no está disponible',foot:'¿Buscas cómo usar el logo, los colores o la tipografía? Está en la',
+  avail:n=>n+(n>1?' disponibles':' disponible'),soonN:n=>n+' en camino',soon:'Próximamente',ok:'Disponible',later:'Aún no disponible',
+  dl:'Descargar',drive:'Abrir en Drive',newTab:'(se abre en una pestaña nueva)',all:'Descargar todo',in:'en',back:'↑ Volver a las categorías',
+  L:{es:'castellano',ca:'catalán',en:'inglés'},changed:'Los archivos se descargarán en ',siteChanged:'Idioma cambiado a castellano',
+  S:{posters:['Carteles','Carteles oficiales para cines y espacios. 70 × 100 cm, listos para imprenta.'],trailers:['Tráilers','Tráilers oficiales para compartir y proyectar.'],social:['Redes sociales','Piezas para Instagram, Facebook y newsletters, en todos los formatos.'],dubbing:['Fotos del doblaje','Cada actor y actriz con su personaje y el logo. JPG de 1440 × 900.'],activities:['Actividades imprimibles','Dibujos para colorear, laberintos y diplomas para las sesiones en el cine.'],events:['Material para eventos','Stickers, GIF y accesorios de photocall para los preestrenos.']},
+  I:{gus1:'Gus · cartel 1',gus2:'Gus · cartel 2',ernie1:'Ernie · cartel 1',ernie2:'Ernie · cartel 2',friends:'Carteles de los amigos de Gus',trailer:'Tráilers oficiales',preS:'Preestreno secreto · storie',preF:'Preestreno secreto · feed',nlB:'Newsletter preestreno · banner',nlQ:'Newsletter preestreno · cuadrado',posts:'Posts de personajes',reels:'Reels',count:'Cuenta atrás',meet:'Conoce a los personajes',colour:'Dibujos para colorear',maze:'Laberintos',cert:'Diplomas',stick:'Stickers y GIF',booth:'Accesorios de photocall'},
+  alt:'{c}, con la voz de {a}',onlyLang:'solo en'},
+ en:{title:'GUS · Marketing Tool Kit',skip:'Skip to content',home:'Gus the Guide Dog. Marketing Tool Kit home',sitesL:'GUS websites',langL:'Website language',catL:'Categories',siteGuide:'Style guide',siteKit:'Marketing Tool Kit',
+  intro:'All the film’s materials, ready to download: posters, trailers, social media, dubbing photos and activities. Choose a category.',
+  fileLang:'File language',only:'Hide what isn’t available yet',foot:'Looking for how to use the logo, colours or type? It’s all in the',
+  avail:n=>n+' available',soonN:n=>n+' on the way',soon:'Coming soon',ok:'Available',later:'Not available yet',
+  dl:'Download',drive:'Open in Drive',newTab:'(opens in a new tab)',all:'Download all',in:'in',back:'↑ Back to categories',
+  L:{es:'Spanish',ca:'Catalan',en:'English'},changed:'Files will download in ',siteChanged:'Language changed to English',
+  S:{posters:['Posters','Official posters for cinemas and venues. 70 × 100 cm, print-ready.'],trailers:['Trailers','Official trailers to share and screen.'],social:['Social media','Assets for Instagram, Facebook and newsletters, in every format.'],dubbing:['Dubbing photos','Each voice actor with their character and the logo. 1440 × 900 JPG.'],activities:['Printable activities','Colouring sheets, mazes and certificates for cinema sessions.'],events:['Event material','Stickers, GIFs and photo booth props for premieres.']},
+  I:{gus1:'Gus · poster 1',gus2:'Gus · poster 2',ernie1:'Ernie · poster 1',ernie2:'Ernie · poster 2',friends:'Posters of Gus’s friends',trailer:'Official trailers',preS:'Secret preview · story',preF:'Secret preview · feed',nlB:'Preview newsletter · banner',nlQ:'Preview newsletter · square',posts:'Character posts',reels:'Reels',count:'Countdown',meet:'Meet the characters',colour:'Colouring sheets',maze:'Mazes',cert:'Certificates',stick:'Stickers & GIFs',booth:'Photo booth props'},
+  alt:'{c}, voiced by {a}',onlyLang:'only in'}
+};
+const dub=[["gus-pascal-monteagudo","Gus","Pascal Monteagudo"],["ernie-nil-gomez","Ernie","Nil Gómez"],["fuzz-andreu-buenafuente","Fuzz","Andreu Buenafuente"],["ira-silvia-abril-1","Ira","Sílvia Abril"],["ira-silvia-abril-2","Ira","Sílvia Abril"],["kira-chenoa-1","Kira","Chenoa"],["kira-chenoa-2","Kira","Chenoa"],["kira-chenoa-3","Kira","Chenoa"],["beth-patty-bonet-1","Beth","Patty Bonet"],["beth-patty-bonet-2","Beth","Patty Bonet"],["beth-patty-bonet-3","Beth","Patty Bonet"],["nina-maria-petit-1","Nina","María Petit"],["nina-maria-petit-2","Nina","María Petit"],["marty-roger-coma","Marty","Roger Coma"],["franz-jael-borras","Franz","Jael Borràs"],["frida-alejandra-cid","Frida","Alejandra Cid"],["gianni-angel-velasco","Gianni","Ángel Velasco López"]];
+const cnt={};const dubItems=dub.map(([s,c,a])=>{cnt[c]=(cnt[c]||0)+1;const n=dub.filter(x=>x[1]===c).length;return{name:`${c} · ${a}${n>1?' '+cnt[c]:''}`,c,a,meta:'JPG · 1440 × 900',img:`/assets/doblatge/${s}-{l}.webp`,file:`/assets/doblatge/${s}-{l}.jpg`,dn:`${c} - ${a}${n>1?' '+cnt[c]:''}_{L}.jpg`,langs:['es','ca']}});
+// item: k (texto) | name, meta, ok (bool), img, file, dn, langs, url (Drive)
+const S=[
+ {id:'posters',ar:'7/10',items:[{k:'gus1',meta:'70 × 100 cm · EN / ES / CA',ok:1,url:F.posters},{k:'gus2',meta:'70 × 100 cm · EN / ES / CA',ok:1,url:F.posters},{k:'ernie1',meta:'70 × 100 cm · EN / ES / CA',ok:1,url:F.posters},{k:'ernie2',meta:'70 × 100 cm · EN / ES / CA',ok:1,url:F.posters},{k:'friends',meta:'Ira, Kira, Beth & Nina, Frida, Fuzz, Vicky & Joy, Marty & Rudolph, Fran & Fabián',ok:0}],all:[F.posters]},
+ {id:'trailers',ar:'16/9',items:[{k:'trailer',meta:'EN / ES / CA',ok:1,url:F.trailers}],all:[F.trailers]},
+ {id:'social',ar:'4/5',items:[
+  {k:'preS',meta:'9:16 · 1080 × 1920 · JPG',ok:1,img:'/assets/rrss/preestreno-secreto-storie-{l}.webp',file:'/assets/rrss/preestreno-secreto-storie-{l}.jpg',dn:'Preestreno_secreto_storie_{L}.jpg',langs:['es','ca']},
+  {k:'preF',meta:'4:5 · 1080 × 1350 · JPG',ok:1,img:'/assets/rrss/preestreno-secreto-feed-{l}.webp',file:'/assets/rrss/preestreno-secreto-feed-{l}.jpg',dn:'Preestreno_secreto_feed_{L}.jpg',langs:['es','ca']},
+  {k:'nlB',meta:'600 × 300 · JPG @2x',ok:1,img:'/assets/rrss/newsletter-preestreno-600x300-{l}.webp',file:'/assets/rrss/newsletter-preestreno-600x300-{l}.jpg',dn:'Newsletter_preestreno_600x300_{L}.jpg',langs:['es','ca']},
+  {k:'nlQ',meta:'600 × 600 · JPG @2x',ok:1,img:'/assets/rrss/newsletter-preestreno-600x600-{l}.webp',file:'/assets/rrss/newsletter-preestreno-600x600-{l}.jpg',dn:'Newsletter_preestreno_600x600_{L}.jpg',langs:['es','ca']},
+  {k:'posts',meta:'9:16 · 1:1 · 16:9 · EN / ES / CA',ok:1,url:F.social},
+  {k:'reels',meta:'9:16 · MP4',ok:0},{k:'count',meta:'9:16 · MP4',ok:0},{k:'meet',meta:'1:1 · MP4',ok:0}],all:[F.social]},
+ {id:'dubbing',ar:'16/10',items:dubItems.map(x=>({...x,ok:1})),zip:{es:'/assets/doblatge/gus-doblaje-es.zip',ca:'/assets/doblatge/gus-doblatge-ca.zip'}},
+ {id:'activities',ar:'210/297',items:[{k:'colour',meta:'A4 · PDF',ok:0},{k:'maze',meta:'A4 · PDF',ok:0},{k:'cert',meta:'A4 · PDF',ok:0}]},
+ {id:'events',ar:'1/1',items:[{k:'stick',meta:'Digital',ok:0},{k:'booth',meta:'PDF',ok:0}]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LC={es:'ES',ca:'CAT',en:'EN'};
+let site=Object.entries(HOST).find(([,d])=>location.hostname===d||location.hostname.endsWith('.'+d))?.[0]||'en';
+try{const s=localStorage.getItem('gus-language');if(T[s])site=s}catch(e){}
+let fl=site;try{const f=localStorage.getItem('gus-file-language');if(T[f])fl=f}catch(e){}
+const st=document.getElementById('status');
+const pick=it=>it.langs?(it.langs.includes(fl)?fl:'es'):fl;
+function item(it,t){
+ const name=it.k?t.I[it.k]:it.name;const l=pick(it);
+ const img=it.img?it.img.replace('{l}',l):'';
+ let alt='';if(it.c)alt=t.alt.replace('{c}',it.c).replace('{a}',it.a);
+ let btn;
+ if(!it.ok)btn=`<span class="dl off">${esc(t.later)}</span>`;
+ else if(it.url)btn=`<a class="dl" href="${it.url}" target="_blank" rel="noopener">${esc(t.drive)}<span class="sr"> · ${esc(name)} ${esc(t.newTab)}</span></a>`;
+ else btn=`<a class="dl" href="${it.file.replace('{l}',l)}" download="${esc(it.dn.replace('{L}',LC[l]))}">${esc(t.dl)} · ${esc(t.L[l])}<span class="sr"> · ${esc(name)}</span></a>`;
+ const note=it.langs&&!it.langs.includes(fl)?`<p class="meta">${esc(t.onlyLang)} ${esc(t.L.es)} / ${esc(t.L.ca)}</p>`:'';
+ return `<li class="item"${it.ok?'':' data-soon'}><div class="pic${img?'':' ph'}">${img?`<img src="${img}" alt="${esc(alt)}" loading="lazy">`:esc(name)}</div><div class="bd"><h3>${esc(name)}</h3><p class="meta">${esc(it.meta)}</p>${note}<span class="st${it.ok?'':' soon'}">${esc(it.ok?t.ok:t.soon)}</span>${btn}</div></li>`;
+}
+function render(){
+ const t=T[site];
+ document.documentElement.lang=site;document.title=t.title;
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
+ document.getElementById('home').setAttribute('aria-label',t.home);
+ document.getElementById('sites').setAttribute('aria-label',t.sitesL);
+ document.getElementById('langs').setAttribute('aria-label',t.langL);
+ document.getElementById('catnav').setAttribute('aria-label',t.catL);
+ document.getElementById('logo').src=`/assets/${site}-h-bicolor.png`;
+ document.getElementById('to-guide').href=GUIDE[site];document.getElementById('to-guide2').href=GUIDE[site];
+ document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===site)));
+ document.querySelectorAll('input[name=fl]').forEach(r=>r.checked=r.value===fl);
+ document.getElementById('cats').innerHTML=S.map(s=>{const ok=s.items.filter(i=>i.ok).length,so=s.items.length-ok,im=(s.items.find(i=>i.img)||{}).img;
+  return `<li><a href="#${s.id}"><span class="th" aria-hidden="true"${im?` style="background-image:url(${im.replace('{l}',fl==='ca'?'ca':'es')})"`:''}>${im?'':esc(t.S[s.id][0])}</span><span><strong>${esc(t.S[s.id][0])}</strong><span class="c">${ok?esc(t.avail(ok)):esc(t.soon)}${ok&&so?' · '+esc(t.soonN(so)):''}</span></span></a></li>`}).join('');
+ document.getElementById('shelves').innerHTML=S.map(s=>{const [h,d]=t.S[s.id];let all='';
+  if(s.zip){const l=s.zip[fl]?fl:'es';all=`<a class="all" href="${s.zip[l]}" download>${esc(t.all)} · ${esc(t.L[l])}<span class="sr"> · ${esc(h)} (ZIP)</span></a>`}
+  else if(s.all&&s.items.some(i=>i.ok))all=`<a class="all" href="${s.all[0]}" target="_blank" rel="noopener">${esc(t.drive)}<span class="sr"> · ${esc(h)} ${esc(t.newTab)}</span></a>`;
+  return `<section class="shelf" id="${s.id}" aria-labelledby="h-${s.id}"><div class="shead"><div><h2 id="h-${s.id}" tabindex="-1">${esc(h)}</h2><p>${esc(d)}</p></div>${all?`<div class="alls">${all}</div>`:''}</div><ul class="grid" style="--ar:${s.ar}">${s.items.map(i=>item(i,t)).join('')}</ul><a class="back" href="#t">${esc(t.back)}</a></section>`}).join('');
+ filter();
+}
+function filter(){const on=document.getElementById('only').checked;document.querySelectorAll('[data-soon]').forEach(li=>li.hidden=on)}
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{site=b.dataset.lang;fl=site;try{localStorage.setItem('gus-language',site);localStorage.removeItem('gus-file-language')}catch(e){}render();st.textContent=T[site].siteChanged}));
+document.querySelectorAll('input[name=fl]').forEach(r=>r.addEventListener('change',()=>{fl=r.value;try{localStorage.setItem('gus-file-language',fl)}catch(e){}render();st.textContent=T[site].changed+T[site].L[fl];r.focus()}));
+document.getElementById('only').addEventListener('change',filter);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);const tg=document.getElementById(id);if(!tg)return;const f=tg.matches('h1,h2')?tg:tg.querySelector('h2[tabindex]');if(f){e.preventDefault();tg.scrollIntoView();f.focus({preventScroll:true});try{history.replaceState(null,'','#'+id)}catch(x){}}});
+render();
+if(location.hash){const f=document.getElementById('h-'+location.hash.slice(1));if(f){f.scrollIntoView();f.focus({preventScroll:true})}}
+}
+</script>
+</body>
+</html>
