@@ -63,13 +63,12 @@ header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px s
 .ib:hover{background:#172B461a}
 .ib.d{background:var(--act);border-color:var(--act);color:#172B46}
 .ib.d:hover{filter:brightness(1.06)}
-.pills{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;padding-top:6px}
-.pill{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 13px;border-radius:999px;background:var(--act);color:#172B46;font-weight:700;text-decoration:none;font-size:16px}
-.pill svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.wide .pill{flex:1 1 100%;font-size:15px}
-.pills:not(.wide){gap:6px}
-.pills:not(.wide) .pill{padding:0 10px;gap:4px}
-.pill:hover{filter:brightness(1.06)}
+.pills{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px;padding-top:6px}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:36px;padding:0 10px;border:2px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font-weight:700;font-size:14px;line-height:1;white-space:nowrap;text-decoration:none}
+.pill svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.pill:hover{background:var(--ink);color:var(--bg)}
+.pill:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.wide .pill{flex:1 1 100%;justify-content:flex-start}
 .off{margin-top:auto;font-weight:700;color:var(--soft)}
 #lb{border:0;padding:0;background:transparent;max-width:min(94vw,1200px);max-height:94vh}
 #lb::backdrop{background:#0b1626e6}
@@ -120,7 +119,7 @@ const T={
  ca:{title:'GUS · Marketing Tool Kit',skip:'Salta al contingut',home:'GUS, el gos pigall. Inici del Marketing Tool Kit',langL:'Idioma de la web',catL:'Categories',siteGuide:'Guia d’estil',
   intro:'Tot el material de la pel·lícula a punt per descarregar: cartells, tràilers, xarxes socials i activitats. Tria una categoria.',
   foot:'Busques com fer servir el logotip, els colors o la tipografia? Ho trobaràs a la',soon:'Aviat',
-  dl:'Descarrega',drive:'Obre a Drive',dlDrive:'Descarrega des de Drive',print:'Impremta · PDF',digital:'Digital · JPG',view:'Veure en gran',close:'Tanca',newTab:'(s’obre en una pestanya nova)',all:'Descarrega-ho tot',back:'↑ Torna a les categories',
+  dl:'Descarrega',drive:'Obre a Drive',dlDrive:'Descarrega des de Drive',print:'CMYK · PDF',digital:'RGB · JPG',view:'Veure en gran',close:'Tanca',newTab:'(s’obre en una pestanya nova)',all:'Descarrega-ho tot',back:'↑ Torna a les categories',
   L:{es:'castellà',ca:'català',en:'anglès'},siteChanged:'Idioma canviat a català',onlyLang:'només en',
   S:{posters:['Cartells','Cartells oficials per a cinemes i espais. 70 × 100 cm, a punt per a impremta.'],trailers:['Tràilers','Tràilers oficials per compartir i projectar.'],social:['Xarxes socials','Peces per a Instagram, Facebook i butlletins.'],activities:['Activitats per imprimir','Dibuixos per pintar, laberints i diplomes per a les sessions al cinema.'],events:['Material per a esdeveniments','Adhesius, GIF i accessoris de photocall per a les preestrenes.']},
   tabsL:'Tipus de peça',P:{posts:['Posts de personatges','Primers posts dels personatges en tots els formats.'],preview:['Preestrena','Convocatòria de la preestrena per a famílies: Instagram i butlletí.'],dubbing:['Doblatge','Cada actor i actriu amb el seu personatge i el logotip. JPG de 1440 × 900.']},
@@ -130,7 +129,7 @@ const T={
  es:{title:'GUS · Marketing Tool Kit',skip:'Saltar al contenido',home:'GUS, el perro guía. Inicio del Marketing Tool Kit',langL:'Idioma de la web',catL:'Categorías',siteGuide:'Guía de estilo',
   intro:'Todo el material de la película listo para descargar: carteles, tráilers, redes sociales y actividades. Elige una categoría.',
   foot:'¿Buscas cómo usar el logo, los colores o la tipografía? Está en la',soon:'Próximamente',
-  dl:'Descargar',drive:'Abrir en Drive',dlDrive:'Descargar desde Drive',print:'Imprenta · PDF',digital:'Digital · JPG',view:'Ver en grande',close:'Cerrar',newTab:'(se abre en una pestaña nueva)',all:'Descargar todo',back:'↑ Volver a las categorías',
+  dl:'Descargar',drive:'Abrir en Drive',dlDrive:'Descargar desde Drive',print:'CMYK · PDF',digital:'RGB · JPG',view:'Ver en grande',close:'Cerrar',newTab:'(se abre en una pestaña nueva)',all:'Descargar todo',back:'↑ Volver a las categorías',
   L:{es:'castellano',ca:'catalán',en:'inglés'},siteChanged:'Idioma cambiado a castellano',onlyLang:'solo en',
   S:{posters:['Carteles','Carteles oficiales para cines y espacios. 70 × 100 cm, listos para imprenta.'],trailers:['Tráilers','Tráilers oficiales para compartir y proyectar.'],social:['Redes sociales','Piezas para Instagram, Facebook y newsletters.'],activities:['Actividades imprimibles','Dibujos para colorear, laberintos y diplomas para las sesiones en el cine.'],events:['Material para eventos','Stickers, GIF y accesorios de photocall para los preestrenos.']},
   tabsL:'Tipo de pieza',P:{posts:['Posts de personajes','Primeros posts de los personajes en todos los formatos.'],preview:['Preestreno','Convocatoria del preestreno para familias: Instagram y newsletter.'],dubbing:['Doblaje','Cada actor y actriz con su personaje y el logo. JPG de 1440 × 900.']},
@@ -140,7 +139,7 @@ const T={
  en:{title:'GUS · Marketing Tool Kit',skip:'Skip to content',home:'Gus the Guide Dog. Marketing Tool Kit home',langL:'Website language',catL:'Categories',siteGuide:'Style guide',
   intro:'All the film’s materials, ready to download: posters, trailers, social media and activities. Choose a category.',
   foot:'Looking for how to use the logo, colours or type? It’s all in the',soon:'Coming soon',
-  dl:'Download',drive:'Open in Drive',dlDrive:'Download from Drive',print:'Print · PDF',digital:'Digital · JPG',view:'View larger',close:'Close',newTab:'(opens in a new tab)',all:'Download all',back:'↑ Back to categories',
+  dl:'Download',drive:'Open in Drive',dlDrive:'Download from Drive',print:'CMYK · PDF',digital:'RGB · JPG',view:'View larger',close:'Close',newTab:'(opens in a new tab)',all:'Download all',back:'↑ Back to categories',
   L:{es:'Spanish',ca:'Catalan',en:'English'},siteChanged:'Language changed to English',onlyLang:'only in',
   S:{posters:['Posters','Official posters for cinemas and venues. 70 × 100 cm, print-ready.'],trailers:['Trailers','Official trailers to share and screen.'],social:['Social media','Assets for Instagram, Facebook and newsletters.'],activities:['Printable activities','Colouring sheets, mazes and certificates for cinema sessions.'],events:['Event material','Stickers, GIFs and photo booth props for premieres.']},
   tabsL:'Asset type',P:{posts:['Character posts','First character posts, in every format.'],preview:['Preview','Family preview screening call-out: Instagram and newsletter.'],dubbing:['Dubbing','Each voice actor with their character and the logo. 1440 × 900 JPG.']},
